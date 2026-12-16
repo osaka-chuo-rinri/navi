@@ -41,7 +41,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.85;padding-bottom:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.85;padding-bottom:72px}
 h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.45;margin:0;font-weight:700}
 p{margin:0 0 14px}
 a{color:var(--accent)}
@@ -273,9 +273,10 @@ details.more[open]>summary::after{content:"− 閉じる"}
 footer{padding:20px 0 30px;font-size:13px;color:var(--muted);text-align:center}
 
 /* 画面下の帯 */
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:18;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-#dock a{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto;min-height:54px;padding:0 20px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
-#dock.complete a{background:var(--c-green)}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:18;padding:8px 16px calc(8px + env(safe-area-inset-bottom));pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+#dock.hide{transform:translateY(130%);opacity:0}
+#dock a{pointer-events:auto;display:flex;justify-content:space-between;align-items:center;max-width:360px;margin:0 auto;min-height:44px;padding:0 18px;border-radius:999px;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.08);text-decoration:none;font-weight:700;font-size:15px}
+#dock.complete a{color:var(--c-green);border-color:var(--c-green)}
 </style>
 </head>
 <body>
@@ -329,7 +330,7 @@ footer{padding:20px 0 30px;font-size:13px;color:var(--muted);text-align:center}
     <div class="bubble">
       <p>「応援し、応援される中央区」。<br>新しい仲間のあなたを、全員で応援します。<br>まずは一緒に、金曜の朝を迎えましょう。</p>
     </div>
-    <div class="by"><span class="face" aria-hidden="true">会長</span>会長 尼崎 錬一<span class="todo">文面は仮</span></div>
+    <div class="by"><span class="face" aria-hidden="true">会長</span>会長 尼崎 錬一</div>
 
     <div class="journey" aria-label="これからの3ステップ">
       <div><b>1</b><svg class="ico" style="color:var(--c-orange)"><use href="#i-check"/></svg>今日の登録</div>
@@ -366,13 +367,13 @@ footer{padding:20px 0 30px;font-size:13px;color:var(--muted);text-align:center}
           <label for="t2">グループLINEに2つ参加する</label>
           <div class="line-purpose">
             <div class="lp"><b>大好きLINE</b>
-              <dl><dt>目的</dt><dd>（このLINEの目的）<span class="todo">要記入</span></dd>
-              <dt>届く情報</dt><dd>（どんな連絡が来るか）<span class="todo">要記入</span></dd>
-              <dt>返信</dt><dd>（必要／不要）<span class="todo">要記入</span></dd></dl></div>
+              <dl><dt>目的</dt><dd>大阪中央区に関する連絡事項を掲載します</dd>
+              <dt>届く情報</dt><dd>各委員会からの連絡や依頼など</dd>
+              <dt>返信</dt><dd>不要（リアクションボタンはOK）</dd></dl></div>
             <div class="lp"><b>明るく朗らかLINE</b>
-              <dl><dt>目的</dt><dd>（このLINEの目的）<span class="todo">要記入</span></dd>
-              <dt>届く情報</dt><dd>（どんな連絡が来るか）<span class="todo">要記入</span></dd>
-              <dt>返信</dt><dd>（必要／不要）<span class="todo">要記入</span></dd></dl></div>
+              <dl><dt>目的</dt><dd>大阪中央区の会員に関する情報を掲載します</dd>
+              <dt>届く情報</dt><dd>会員との交流の写真、ほかの単会との交流の写真や情報、連絡事項など</dd>
+              <dt>返信</dt><dd>不要（リアクションボタンはOK）</dd></dl></div>
           </div>
           <p class="why" id="t2d">バディから招待が届いたら「参加」を押せば完了です。バディに会えないときは、入会時に聞いた合言葉を入れると参加ボタンが出ます。通知が多ければ、トークごとに通知をオフにして大丈夫です。</p>
           <form class="gate" id="gate" autocomplete="off">
@@ -409,7 +410,7 @@ footer{padding:20px 0 30px;font-size:13px;color:var(--muted);text-align:center}
             <span class="tag buddy">バディと</span>
             <label for="t4">すまっぽんを登録する</label>
             <p class="why">会のスマホ用ポータルです。予定や資料をここで見られます。</p>
-            <a class="btn ghost" href="#t4" aria-disabled="true">すまっぽんを開く<span class="todo">URL準備中</span></a>
+            <a class="btn ghost" href="https://smappon.jp/o89ju63s/" target="_blank" rel="noopener">すまっぽんを開く</a>
           </div>
         </div>
         <div class="task" data-task>
@@ -483,8 +484,8 @@ footer{padding:20px 0 30px;font-size:13px;color:var(--muted);text-align:center}
           <a class="btn ghost" href="https://www.primrose-osaka.com/" target="_blank" rel="noopener">ホテルのサイト</a>
           <a class="btn ghost" href="tel:0669411231">ホテルに電話（06-6941-1231）</a>
         </div></div></div>
-      <div class="fact"><svg class="ico"><use href="#i-shirt"/></svg><div><b>服装</b>（会の目安）<span class="todo">要確認</span></div></div>
-      <div class="fact"><svg class="ico"><use href="#i-pen"/></svg><div><b>持ち物</b>筆記用具。小冊子『職場の教養』の受け取り方 <span class="todo">要確認</span></div></div>
+      <div class="fact"><svg class="ico"><use href="#i-shirt"/></svg><div><b>服装</b>フォーマルやビジネスカジュアルなど。決まりはありませんが、経営者が集まる場にふさわしい服装でお越しください。<br>登壇するときは、ジャケット必須（男性はネクタイも）です。</div></div>
+      <div class="fact"><svg class="ico"><use href="#i-pen"/></svg><div><b>持ち物</b>筆記用具、『万人幸福の栞』、バッジ、名札</div></div>
       <div class="fact ok"><svg class="ico"><use href="#i-heart"/></svg><div><b>行けなくなっても大丈夫</b>バディに一言送るだけでOK。休んだ翌週こそ、顔を見せてくれるとみんな喜びます。モーニングセミナーは、ほかの地域の会（大阪府内に33か所、全国に約750か所）でも参加できます。</div></div>
     </div>
   </div>
@@ -758,6 +759,16 @@ footer{padding:20px 0 30px;font-size:13px;color:var(--muted);text-align:center}
   });
   if (["t1","t2","t3"].every(function(id){ return state[id]; })) document.getElementById("moreTasks").open = true;
   render();
+
+  // 画面下の帯：冒頭と「今日やること」が見えている間は隠す
+  if ("IntersectionObserver" in window) {
+    var vis = {}, dockEl = document.getElementById("dock");
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis[e.target.id] = e.isIntersecting; });
+      dockEl.classList.toggle("hide", !!(vis.welcome || vis.today));
+    });
+    ["welcome","today"].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+  }
 
   // 目次
   var btn = document.getElementById("menuBtn"), menu = document.getElementById("menu"), lbl = document.getElementById("menuLabel");
